@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #173f37;
+  --color-forest-deep: #10302a;
+  --color-sand: #e7dbc7;
+  --color-cream: #fffaf4;
+  --color-linen: #f5f1ef;
+  --color-blush: #e8a78f;
+  --color-sage: #93a5a2;
+  --color-ink: #1e2a27;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-dmsans), "DM Sans", system-ui, sans-serif;
+  --font-script: var(--font-signature), cursive;
+  /* Optional upgrade: swap --font-accent for Canela Thin Italic when licensed */
+  --font-accent: var(--font-cormorant), Georgia, serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  :root {
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+    color-scheme: light;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-cream text-ink font-sans;
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-forest);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-blush);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html.has-cursor,
+    html.has-cursor * {
+      cursor: none !important;
+    }
+  }
+}
+
+@layer components {
+  .px-gutter {
+    padding-inline: var(--gutter);
+  }
+  .label {
+    @apply font-sans uppercase;
+    font-size: 0.6875rem;
+    letter-spacing: 0.32em;
+    font-weight: 500;
+  }
+  .display {
+    @apply font-display;
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .h-hero {
+    font-size: clamp(3.25rem, 9vw, 10rem);
+  }
+  .h-xl {
+    font-size: clamp(2.75rem, 7vw, 7.5rem);
+  }
+  .h-lg {
+    font-size: clamp(2.25rem, 5vw, 5rem);
+  }
+  .h-md {
+    font-size: clamp(1.75rem, 3.2vw, 3rem);
+  }
+  .rule {
+    height: 1px;
+    background: currentColor;
+    opacity: 0.2;
+  }
+
+  /* Perforated stamp edge */
+  .stamp {
+    --p: 7px;
+    -webkit-mask:
+      radial-gradient(circle at center, #0000 calc(var(--p) / 2.2), #000 calc(var(--p) / 2.2 + 0.5px)) 50% / var(--p) var(--p) round,
+      linear-gradient(#000 0 0) content-box;
+    -webkit-mask-composite: source-over;
+    mask:
+      radial-gradient(circle at center, #0000 calc(var(--p) / 2.2), #000 calc(var(--p) / 2.2 + 0.5px)) 50% / var(--p) var(--p) round,
+      linear-gradient(#000 0 0) content-box;
+    padding: calc(var(--p) / 2);
+  }
+
+  /* Lined postcard paper */
+  .lined {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2.1rem,
+      color-mix(in oklab, var(--color-forest) 16%, transparent) 2.1rem calc(2.1rem + 1px)
+    );
+  }
+
+  .placeholder-img {
+    position: relative;
+    overflow: hidden;
+  }
+  .placeholder-img::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 1rem;
+    bottom: 0.9rem;
+    font-family: var(--font-sans);
+    font-size: 0.625rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .split-line {
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+}
+
+/* Paper grain */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain {
+    animation: none;
+  }
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
