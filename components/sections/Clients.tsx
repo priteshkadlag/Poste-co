@@ -1,11 +1,17 @@
 import Image from "next/image";
 
 /**
- * Logo wall. Every logo comes from the designer pack's "00 Client logos" folder,
- * flattened to one ink tone (public/images/clients). `small` marks low-resolution files
- * the brief says to show small.
+ * Client wall, set as a sheet of postage stamps. Every logo comes from the designer pack's
+ * "00 Client logos" folder, flattened to one ink tone (public/images/clients). `small` marks
+ * low-resolution files the brief says to show small.
+ *
+ * Two rows drift in opposite directions (pure CSS, see .stamp-row in globals.css) and pause on
+ * hover. Each stamp sits at a slight tilt, straightens on hover and takes an ink cancellation.
+ * Clients with no logo file yet ride a third row as handwritten address labels.
  */
-const logos: { name: string; file: string; small?: boolean }[] = [
+type Logo = { name: string; file: string; small?: boolean };
+
+const logos: Logo[] = [
   { name: "JSF Industries", file: "jsf-industries" },
   { name: "Rudra Spiritual Pursuits", file: "rudra-spiritual-pursuits" },
   { name: "Pegara", file: "pegara" },
@@ -44,35 +50,110 @@ const pending = [
   "The Johri",
 ];
 
+/** Stamp paper colours, cycled so neighbouring stamps never match. */
+const papers = ["bg-cream", "bg-[#f6e7dc]", "bg-[#e9efe9]", "bg-[#f3ead8]"];
+const tilts = [-3, 2, -1.5, 3.5, -2.5, 1, -4, 2.5];
+
+const half = Math.ceil(logos.length / 2);
+const rows = [logos.slice(0, half), logos.slice(half)];
+
+function Stamp({ logo, index }: { logo: Logo; index: number }) {
+  const no = String(index + 1).padStart(2, "0");
+  return (
+    <li
+      className="stamp-item group relative mx-[clamp(0.6rem,1.4vw,1.25rem)] shrink-0"
+      style={{ "--tilt": `${tilts[index % tilts.length]}deg` } as React.CSSProperties}
+    >
+      <div className="drop-shadow-[0_6px_10px_rgba(23,63,55,0.12)] transition-[filter] duration-500 group-hover:drop-shadow-[0_14px_22px_rgba(23,63,55,0.2)]">
+        <div
+          className={`stamp relative flex h-[clamp(9rem,12vw,11.5rem)] w-[clamp(13rem,18vw,17rem)] flex-col ${papers[index % papers.length]}`}
+        >
+          <div className="m-[6px] flex flex-1 flex-col border border-forest/20 px-4 pb-1.5 pt-3">
+            <div className="relative flex-1">
+              <div className={`absolute inset-0 m-auto ${logo.small ? "h-[70%] w-[55%]" : "h-[88%] w-[92%]"}`}>
+                <Image
+                  src={`/images/clients/${logo.file}.webp`}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 200px, 280px"
+                  className="object-contain"
+                />
+              </div>
+            </div>
+            <div className="mt-1 flex items-baseline justify-between font-sans text-[0.5rem] uppercase tracking-[0.18em] text-forest/45">
+              <span>Poste</span>
+              <span>No. {no}</span>
+            </div>
+          </div>
+          {/* ink cancellation, appears on hover */}
+          <svg
+            aria-hidden
+            viewBox="0 0 120 60"
+            className="pointer-events-none absolute -right-6 top-3 w-[60%] rotate-[-14deg] scale-90 text-blush opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-90"
+            fill="none"
+            stroke="currentColor"
+          >
+            <circle cx="26" cy="30" r="22" strokeWidth="1.6" />
+            <circle cx="26" cy="30" r="15" strokeWidth="1" />
+            <text x="26" y="33" textAnchor="middle" fill="currentColor" stroke="none" style={{ fontSize: 8, letterSpacing: "0.1em" }}>
+              P&amp;CO
+            </text>
+            {[18, 26, 34, 42].map((y) => (
+              <path key={y} d={`M52 ${y} q8 -4 16 0 t16 0 t16 0 t16 0`} strokeWidth="1.4" />
+            ))}
+          </svg>
+        </div>
+      </div>
+    </li>
+  );
+}
+
 export function Clients() {
   return (
-    <section id="clients" aria-labelledby="clients-title" className="bg-linen px-gutter py-[clamp(4rem,9vw,8rem)] text-forest">
-      <div className="mb-12 grid grid-cols-12 items-end gap-6">
+    <section id="clients" aria-labelledby="clients-title" className="overflow-hidden bg-linen py-[clamp(4rem,9vw,8rem)] text-forest">
+      <div className="mb-14 grid grid-cols-12 items-end gap-6 px-gutter">
         <p className="label col-span-12 text-forest/60 md:col-span-3">(Our clients)</p>
-        <h2 id="clients-title" className="display h-lg col-span-12 md:col-span-9">
+        <h2 id="clients-title" className="display h-lg col-span-12 md:col-span-7">
           Names we have <em>written</em> for
         </h2>
+        <p className="col-span-12 max-w-[22rem] text-sm leading-relaxed text-forest/70 md:col-span-2">
+          {logos.length + pending.length} brands, one stamp each. Hover to frank one.
+        </p>
       </div>
-      <ul className="grid grid-cols-2 border-l border-t border-forest/15 sm:grid-cols-3 lg:grid-cols-5">
-        {logos.map((l) => (
-          <li key={l.file} className="group flex aspect-[3/2] items-center justify-center border-b border-r border-forest/15">
-            <div className={`relative ${l.small ? "h-[38%] w-[45%]" : "h-[52%] w-[72%]"}`}>
-              <Image
-                src={`/images/clients/${l.file}.webp`}
-                alt={l.name}
-                fill
-                sizes="240px"
-                className="object-contain opacity-80 transition-opacity duration-500 group-hover:opacity-100"
-              />
-            </div>
-          </li>
-        ))}
-        {pending.map((n) => (
-          <li key={n} className="flex aspect-[3/2] items-center justify-center border-b border-r border-forest/15 p-[10%] text-center">
-            <span className="display text-[clamp(1.1rem,1.6vw,1.6rem)] italic leading-tight text-forest/70">{n}</span>
-          </li>
+
+      {/* Full list for screen readers; the rows below are decorative duplicates. */}
+      <ul className="sr-only">
+        {[...logos.map((l) => l.name), ...pending].map((n) => (
+          <li key={n}>{n}</li>
         ))}
       </ul>
+
+      <div aria-hidden className="flex flex-col gap-[clamp(1.25rem,3vw,2.5rem)]">
+        {rows.map((row, r) => (
+          <div key={r} className="stamp-row" data-dir={r % 2 ? "right" : "left"}>
+            {[0, 1].map((copy) => (
+              <ul key={copy} className="stamp-track py-6">
+                {row.map((l, i) => (
+                  <Stamp key={l.file} logo={l} index={r * half + i} />
+                ))}
+              </ul>
+            ))}
+          </div>
+        ))}
+
+        <div className="stamp-row border-y border-forest/15" data-dir="left" data-speed="slow">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="stamp-track items-center py-5">
+              {pending.map((n) => (
+                <li key={n} className="flex shrink-0 items-center">
+                  <span className="display px-[2.2vw] text-[clamp(1.4rem,2.6vw,2.4rem)] italic text-forest/75">{n}</span>
+                  <span className="text-[0.7em] text-blush">✉</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

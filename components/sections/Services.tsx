@@ -90,7 +90,7 @@ export function Services() {
               exit={{ scale: 0.4, opacity: 0 }}
               transition={{ type: "spring", stiffness: 200, damping: 22 }}
             >
-              <div className="stamp h-[300px] w-[240px] bg-cream">
+              <div className="stamp bg-cream transition-[width] duration-500 ease-[var(--ease-expo)]" style={{ height: 320, width: Math.round(320 * services[active].aspect) }}>
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
                     key={active}
@@ -100,7 +100,7 @@ export function Services() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <Placeholder tone={tones[active]} label={services[active].title} src={services[active].image} alt={services[active].title} sizes="240px" className="h-full w-full" />
+                    <Placeholder tone={tones[active]} label={services[active].title} src={services[active].image} alt={services[active].title} sizes="320px" className="h-full w-full" />
                   </motion.div>
                 </AnimatePresence>
               </div>

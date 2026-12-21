@@ -154,6 +154,40 @@
   width: max-content;
 }
 
+/* Client stamp rows: two copies of the track slide by one track width, so the loop is seamless. */
+.stamp-row {
+  display: flex;
+  width: max-content;
+  --speed: 60s;
+  animation: stamp-drift var(--speed) linear infinite;
+}
+.stamp-row[data-dir="right"] { animation-direction: reverse; }
+.stamp-row[data-speed="slow"] { --speed: 80s; }
+.stamp-row:hover { animation-play-state: paused; }
+.stamp-track {
+  display: flex;
+  flex-shrink: 0;
+}
+.stamp-item {
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stamp-item:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.06);
+  z-index: 1;
+}
+@keyframes stamp-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No drift: show one copy, wrapped */
+  .stamp-row { animation: none !important; width: auto; justify-content: center; }
+  .stamp-row > .stamp-track { flex-wrap: wrap; justify-content: center; }
+  .stamp-row > .stamp-track + .stamp-track { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

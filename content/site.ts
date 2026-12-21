@@ -16,32 +16,39 @@ export const services = [
   {
     title: "Brand strategy",
     image: "/images/services/brand-strategy.webp",
+    /** width / height of the image, so the hover preview shows it whole */
+    aspect: 0.954,
     line: "We study your brand before we design, then set out where it should go.",
   },
   {
     title: "Identity & design",
     image: "/images/services/identity.webp",
+    aspect: 0.703,
     line: "We name, design and dress brands from the first sketch to the final package.",
   },
   {
     title: "Social media",
     image: "/images/services/social.webp",
+    aspect: 0.814,
     line: "Content that sounds like the brand and gives people a reason to follow.",
   },
   {
     title: "Content & film",
     image: "/images/services/film.webp",
+    aspect: 0.562,
     line: "Brand films, founder videos and reels edited to hold attention.",
   },
   {
     title: "Websites",
     image: "/images/services/websites.webp",
+    aspect: 0.979,
     line: "Brand-led websites that are clear, fast and simple for the client to run.",
     more: { text: "Brand led websites, built in about a month once your content is ready.", href: "/work/jsf-industries" },
   },
   {
     title: "Experiences",
     image: "/images/services/experiences.webp",
+    aspect: 0.75,
     line: "We capture the energy of an event before it begins and while it happens.",
   },
 ];

@@ -407,39 +407,164 @@ const imc: Project = {
 /* Existing case studies, kept as they were                            */
 /* ------------------------------------------------------------------ */
 
+const AT = (f: string) => w("atisuto", f);
+const SS = (f: string) => w("sailesh-singhania", f);
+const SA = (f: string) => w("space-alchemist", f);
+const CK = (f: string) => w("crafts-council-of-karnataka", f);
+
 const legacy: Project[] = [
   {
     slug: "sailesh-singhania",
     client: "Sailesh Singhania",
     location: "India",
     discipline: "Brand launch · Social · PR",
-    stat: { value: "63.4K", label: "followers" },
+    stat: { value: "60.9K", label: "followers" },
     summary:
       "A heritage handloom label from Hyderabad, launched on social media and dressed for the red carpet.",
     note: ["We coined", "#HeritageHandloom"],
-    body: [
-      "Sailesh Singhania, a heritage brand from Hyderabad, was launched on social media by us.",
-      "We built the brand image, managed celebrity styling for Madhuri Dixit and Deepika Padukone, handled PR for Lakmé Fashion Week and looked after online reputation.",
-      "Along the way we coined the hashtag #HeritageHandloom.",
-    ],
+    body: [],
     handle: "@sailesh_singhania",
+    cover: { src: SS("sailesh-singhania-madhuri-dixit"), alt: "Madhuri Dixit wearing a pink Sailesh Singhania handloom saree", position: "center 30%" },
     tone: "blush",
+    story: {
+      title: "A heritage label, launched one post at a time",
+      meta: "Brand launch, social media, celebrity styling and PR · Sailesh Singhania, Hyderabad",
+      subtitle: "Launching a heritage handloom label from Hyderabad on social media, and dressing it for the red carpet.",
+      paragraphs: [
+        {
+          text: "Sailesh Singhania is a heritage handloom brand from Hyderabad, built on providing sustainable livelihoods for artisans and now shipping worldwide. We launched it on social media and built its brand image, one post at a time.",
+          media: [{ src: SS("sailesh-singhania-instagram-grid"), alt: "Sailesh Singhania Instagram grid of handloom sarees", fit: shot, bg: CREAM }],
+        },
+        {
+          text: "We managed celebrity styling, dressing Madhuri Dixit and Deepika Padukone in the label, and handled PR for Lakmé Fashion Week.",
+          media: [{ src: SS("sailesh-singhania-madhuri-instagram"), alt: "Madhuri Dixit wearing Sailesh Singhania, on Instagram", fit: shot, bg: CREAM }],
+        },
+        {
+          text: "The press followed. We looked after the brand's reputation online, and along the way we coined the hashtag #HeritageHandloom. It is still in the brand's Instagram bio today.",
+          media: [{ src: SS("sailesh-singhania-press-warp-and-weft"), alt: "Newspaper feature on Sailesh Singhania, Mastering the warp and weft" }],
+        },
+      ],
+      stats: [
+        { value: "60.9K", label: "Instagram followers" },
+        { value: "2", label: "celebrity stylings, Madhuri Dixit and Deepika Padukone" },
+        { value: "LFW", label: "PR for Lakmé Fashion Week" },
+      ],
+      gallery: [
+        {
+          title: "On Instagram and in print",
+          items: [
+            { src: SS("sailesh-singhania-instagram-sarees"), alt: "Sailesh Singhania Instagram grid of wedding sarees", fit: shot, bg: CREAM },
+            { src: SS("sailesh-singhania-handloom-press"), alt: "Press coverage of Sailesh Singhania handloom sarees" },
+            { src: SS("sailesh-singhania-logo"), alt: "Sailesh Singhania logo", fit: shot },
+          ],
+        },
+      ],
+      ps: "The smallest thing we made for Sailesh Singhania was a hashtag. It is still in their bio.",
+      cta: { line: "Is your heritage brand ready to be seen?", button: "Start your project" },
+      link: { href: "https://www.instagram.com/sailesh_singhania/", label: "@sailesh_singhania" },
+      seo: {
+        title: "Sailesh Singhania brand launch, social media and PR | Poste and Co",
+        description:
+          "How we launched Sailesh Singhania, a heritage handloom label from Hyderabad, on social media, styled Madhuri Dixit and Deepika Padukone, and coined #HeritageHandloom.",
+      },
+    },
   },
   {
     slug: "atisuto",
     client: "Ātisuto",
     location: "Dubai & India",
-    discipline: "Rebrand · Website · Content",
+    discipline: "Rebrand · Logo · Website · Content",
     stat: { value: "84.4K", label: "followers" },
     summary:
-      "More than five years with a wedding and events company: rebrand, logo, website and the content in between.",
+      "More than five years with a bespoke wedding design studio in India and the UAE: rebrand, logo, website and the content in between.",
     note: ["Five years", "of happy endings"],
-    body: [
-      "Our journey with Ātisuto spans more than half a decade.",
-      "It covers a rebrand, logo design, website design and regular content: clean aesthetics and aspirational wedding stories.",
-    ],
+    body: [],
     handle: "@atisuto_events",
+    cover: { src: AT("atisuto-wedding-floral-mandap"), alt: "Bride and groom seated in a floral mandap designed by Ātisuto Events", position: "center 40%" },
     tone: "sand",
+    story: {
+      title: "Weddings that are lived again and again",
+      meta: "Rebrand, logo, website and content · Ātisuto Events, Mumbai and Dubai",
+      subtitle: "More than half a decade with a bespoke wedding design studio in India and the UAE.",
+      paragraphs: [
+        {
+          text: "Ātisuto Events was formed in 2016 as Mumbai's first minimal design company, the brainchild of Sabah Shaikh. Its belief is that a wedding is remembered for the smallest personal details, not for the noise it makes. Our journey with Ātisuto now spans more than half a decade.",
+          media: [{ src: AT("atisuto-minimal-white-wedding"), alt: "Couple in white at a minimal wedding designed by Ātisuto Events" }],
+        },
+        {
+          text: "Ātisuto means artist: a worker in a skilled trade, especially one who makes things by hand. The rebrand starts there. A fine line arch holds a hand drawn sprig of flowers, with the name set upright beside it and Bespoke Events beneath.",
+          media: [{ src: AT("atisuto-logo-arch"), alt: "Ātisuto Bespoke Events logo, a fine line arch with a hand drawn floral sprig", fit: shot, bg: CREAM }],
+        },
+        {
+          text: "We designed the website at atisutoevents.com to let the work speak first: a portfolio sorted into weddings, pre-weddings and receptions, the studio's story, a wall of the publications that have featured it, real wedding stories from Udaipur to the UAE, and offices in India and Dubai one tap away. Between launches, we keep the content coming.",
+          media: [{ src: AT("atisuto-website-home"), alt: "Ātisuto Events website portfolio page designed by Poste and Co" }],
+        },
+      ],
+      stats: [
+        { value: "5+ years", label: "of work together" },
+        { value: "84.4K", label: "Instagram followers" },
+        { value: "India & UAE", label: "offices in Mumbai and Dubai" },
+      ],
+      gallery: [
+        {
+          title: "Weddings",
+          items: [
+            { src: AT("atisuto-wedding-courtyard"), alt: "Wedding mandap with a floral aisle overlooking a lake, by Ātisuto Events" },
+            { src: AT("atisuto-wedding-seaside-mandap"), alt: "Seaside wedding mandap with a petal aisle, by Ātisuto Events" },
+            { src: AT("atisuto-wedding-arches"), alt: "Couple under Moorish arches at a minimalist Arabian wedding, by Ātisuto Events" },
+            { src: AT("atisuto-wedding-gazebo"), alt: "Flower covered gazebo at a wedding, by Ātisuto Events" },
+            { src: AT("atisuto-wedding-lake-mandap"), alt: "Palace courtyard wedding with a garden aisle, by Ātisuto Events" },
+            { src: AT("atisuto-wedding-reflecting-pool"), alt: "Wedding aisle along a palace reflecting pool, by Ātisuto Events" },
+            { src: AT("atisuto-wedding-beach-aisle"), alt: "Beach wedding aisle beneath a palm tree, by Ātisuto Events" },
+            { src: AT("atisuto-wedding-fort-stage"), alt: "Couple on a lit fort stage at night, by Ātisuto Events" },
+          ],
+        },
+        {
+          title: "Pre-wedding",
+          layout: "strip",
+          items: [
+            { src: AT("atisuto-prewedding-floral-swing"), alt: "Bride on a floral swing at a mehendi, by Ātisuto Events" },
+            { src: AT("atisuto-prewedding-bougainvillea"), alt: "Bougainvillea lounge for a pre-wedding event, by Ātisuto Events" },
+            { src: AT("atisuto-prewedding-pink-sofa"), alt: "Pink sofa set among marigolds and palms, by Ātisuto Events" },
+            { src: AT("atisuto-prewedding-cactus-lounge"), alt: "Cactus and terracotta lounge on a terrace, by Ātisuto Events" },
+            { src: AT("atisuto-prewedding-terrace"), alt: "Draped terrace dining set for a pre-wedding lunch, by Ātisuto Events" },
+            { src: AT("atisuto-prewedding-poolside"), alt: "Poolside seating with blue and white flowers, by Ātisuto Events" },
+            { src: AT("atisuto-prewedding-pampas"), alt: "Pampas grass and rattan lounge on a lawn, by Ātisuto Events" },
+            { src: AT("atisuto-prewedding-palms"), alt: "Carved door and cushions among palms, by Ātisuto Events" },
+          ],
+        },
+        {
+          title: "Receptions",
+          layout: "strip",
+          items: [
+            { src: AT("atisuto-reception-chandelier-couple"), alt: "Couple beneath a crystal chandelier at a reception, by Ātisuto Events" },
+            { src: AT("atisuto-reception-lanterns"), alt: "Hanging lanterns lit at night, by Ātisuto Events" },
+            { src: AT("atisuto-reception-arch-lights"), alt: "Lit tree and pink drapes at a reception, by Ātisuto Events" },
+            { src: AT("atisuto-reception-pampas-couple"), alt: "Couple framed by dried palms and pampas, by Ātisuto Events" },
+            { src: AT("atisuto-reception-chandeliers"), alt: "Chandeliers hung in trees at night, by Ātisuto Events" },
+            { src: AT("atisuto-reception-courtyard-glow"), alt: "Candlelit courtyard arches at a reception, by Ātisuto Events" },
+            { src: AT("atisuto-reception-garden-stage"), alt: "Floral garden stage at dusk, by Ātisuto Events" },
+          ],
+        },
+        {
+          title: "The website",
+          layout: "strip",
+          items: [
+            { src: AT("atisuto-website-about"), alt: "About section of the Ātisuto Events website" },
+            { src: AT("atisuto-website-featured"), alt: "Social links and featured publications on the Ātisuto Events website" },
+            { src: AT("atisuto-website-journal"), alt: "Blog of real weddings on the Ātisuto Events website" },
+          ],
+        },
+      ],
+      ps: "Their events do not end when the night falls. We like to think the same of a good brand.",
+      cta: { line: "Does your brand feel as considered as the work you do?", button: "Start your project" },
+      link: { href: "https://atisutoevents.com/home/", label: "atisutoevents.com" },
+      seo: {
+        title: "Ātisuto Events rebrand, logo and website | Poste and Co",
+        description:
+          "Five years with Ātisuto Events, Mumbai's first minimal wedding design company: a rebrand, a hand drawn arch logo, the atisutoevents.com website and ongoing content.",
+      },
+    },
   },
   {
     slug: "space-alchemist",
@@ -448,13 +573,67 @@ const legacy: Project[] = [
     discipline: "Branding from scratch · Logo · Website",
     stat: { value: "A–Z", label: "name to website" },
     summary:
-      "A Dubai brand that declutters and transforms homes using Kaizen principles, branded from scratch, logo included.",
+      "A Dubai home organising studio that runs on Kaizen, branded from scratch, logo included, and now live online.",
     note: ["From a name", "to a website"],
-    body: [
-      "Space Alchemist is a Dubai brand that organises, declutters and transforms homes using principles inspired by Kaizen.",
-      "We built the branding from scratch, logo included: the name, identity, visual design and social media creatives. The website is in progress.",
-    ],
+    body: [],
+    handle: "@spacealchemistco",
+    cover: { src: SA("space-alchemist-website-home"), alt: "Space Alchemist website home page, Creating spaces that bring clarity and order" },
     tone: "sage",
+    story: {
+      title: "From a name to a website",
+      meta: "Name, logo, identity, social media and website · Space Alchemist, Dubai",
+      subtitle: "Branding from scratch for a Dubai home organising studio built on Kaizen.",
+      paragraphs: [
+        {
+          text: "Space Alchemist is Nehal Vora's home organising studio in Dubai. It organises, declutters and transforms kitchens, wardrobes, children's rooms, workspaces and new homes, with systems rooted in Kaizen and made to last.",
+          media: [{ src: SA("space-alchemist-organised-living-room"), alt: "Calm, organised living room, from the Space Alchemist website" }],
+        },
+        {
+          text: "We built the brand from scratch, logo included: the name, a line drawn mark, the tagline Organize, Simplify, Transform, an earthy palette of terracotta, sage and cream, and type set in Merriweather, California Signature and Open Sans. Then we carried it into her social media creatives.",
+          media: [{ src: SA("space-alchemist-brand-board"), alt: "Space Alchemist brand board with logo, fonts, colour palette and social posts" }],
+        },
+        {
+          text: "The website is now live at spacealchemist.co. It opens on one promise, creating spaces that bring clarity and order, gives every service its own name, from Kitchen and Pantry Alchemy to Relocation and Settling In Spells, and lets a before and after slider make the case.",
+          media: [{ src: SA("space-alchemist-website-mobile"), alt: "Space Alchemist website on mobile", fit: shot }],
+        },
+      ],
+      stats: [
+        { value: "A–Z", label: "from the name to the website" },
+        { value: "5", label: "services, each with its own name" },
+        { value: "Dubai", label: "home and office organising, UAE" },
+      ],
+      gallery: [
+        {
+          title: "The website",
+          layout: "strip",
+          items: [
+            { src: SA("space-alchemist-website-services"), alt: "Services section of the Space Alchemist website" },
+            { src: SA("space-alchemist-website-approach"), alt: "Our approach section of the Space Alchemist website" },
+            { src: SA("space-alchemist-before"), alt: "A living room before organising, from the Space Alchemist website" },
+            { src: SA("space-alchemist-after"), alt: "The same living room after organising, from the Space Alchemist website" },
+            { src: SA("space-alchemist-organised-pantry"), alt: "Organised pantry shelves, from the Space Alchemist website" },
+          ],
+        },
+        {
+          title: "Brand and social",
+          items: [
+            { src: SA("space-alchemist-logo"), alt: "Space Alchemist logo with the tagline Organize, Simplify, Transform", fit: shot },
+            { src: SA("space-alchemist-social-posts"), alt: "Space Alchemist Instagram posts designed by Poste and Co" },
+            { src: SA("space-alchemist-still-life"), alt: "Space Alchemist brand mood image, a vase and branches on a stand" },
+            { src: SA("space-alchemist-coffee-moodboard"), alt: "Space Alchemist brand mood image, coffee and a notebook" },
+            { src: SA("space-alchemist-dining-space"), alt: "Space Alchemist brand mood image, a calm dining space" },
+          ],
+        },
+      ],
+      ps: "Organize, simplify, transform. It works for brands too.",
+      cta: { line: "Starting a brand from a blank page?", button: "Start your project" },
+      link: { href: "https://spacealchemist.co/", label: "spacealchemist.co" },
+      seo: {
+        title: "Space Alchemist branding, logo and website | Poste and Co",
+        description:
+          "How we branded Space Alchemist, a Dubai home organising studio, from scratch: the name, logo, identity, social media and the spacealchemist.co website.",
+      },
+    },
   },
   {
     slug: "crafts-council-of-karnataka",
@@ -465,12 +644,41 @@ const legacy: Project[] = [
     summary:
       "Vastrabharana in Mumbai: indigenous craftspeople selling directly to the people who buy their work.",
     note: ["Straight from", "the makers"],
-    body: [
-      "We led social media marketing and digital strategy for Vastrabharana in Mumbai, an event that brought indigenous craftspeople from across India to sell their work directly to customers, with no middlemen.",
-      "We also took part in the global #FashionRevolution project, which highlights the importance of craftspeople receiving credit for their work, towards a more sustainable, slower fashion industry.",
-    ],
+    body: [],
     handle: "@craftscouncilkarnataka",
+    cover: { src: CK("cck-vastrabharana-textiles"), alt: "Handwoven textiles and the Vastrabharana poster, Crafts Council of Karnataka" },
     tone: "sand",
+    story: {
+      title: "Straight from the makers",
+      meta: "Event, social media and digital strategy · Vastrabharana, The Crafts Council of Karnataka",
+      subtitle: "Social media and digital strategy for Vastrabharana in Mumbai, where craftspeople sold their work directly to the people who wear it.",
+      paragraphs: [
+        {
+          text: "The Crafts Council of Karnataka works to preserve traditions and empower artisans, documenting, promoting and sustaining Karnataka's craft heritage. For Vastrabharana in Mumbai, it brought indigenous craftspeople from across India to sell their work directly to customers, with no middlemen.",
+        },
+        {
+          text: "We led the social media marketing and digital strategy for the event, which drew a footfall of more than 2,500.",
+        },
+        {
+          text: "We also took part in the global #FashionRevolution project, which asks that the people who make our clothes are credited for their work, towards a more sustainable, slower fashion industry.",
+          media: [{ src: CK("cck-i-made-your-clothes"), alt: "Two artisans holding an I made your clothes sign for #FashionRevolution" }],
+        },
+      ],
+      stats: [
+        { value: "2,500+", label: "footfall at Vastrabharana" },
+        { value: "0", label: "middlemen between maker and buyer" },
+        { value: "28.6K", label: "Instagram followers today" },
+      ],
+      gallery: [],
+      ps: "The best label on a handwoven saree is the name of the person who wove it.",
+      cta: { line: "Have an event that deserves a crowd?", button: "Start your project" },
+      link: { href: "https://www.instagram.com/craftscouncilkarnataka/", label: "@craftscouncilkarnataka" },
+      seo: {
+        title: "Vastrabharana social media and digital strategy | Poste and Co",
+        description:
+          "Social media and digital strategy for the Crafts Council of Karnataka's Vastrabharana in Mumbai, where craftspeople sold directly to customers, and our part in #FashionRevolution.",
+      },
+    },
   },
   {
     slug: "sterhagen-carysil",
@@ -490,30 +698,6 @@ const legacy: Project[] = [
 
 /** Images taken from the Poste and Co master deck. Replace with original files when available. */
 const media: Record<string, { cover: Media; gallery: Media[] }> = {
-  "sailesh-singhania": {
-    cover: { src: w("sailesh-singhania", "cover"), alt: "Press coverage of Sailesh Singhania handloom sarees" },
-    gallery: [
-      { src: w("sailesh-singhania", "1"), alt: "Sailesh Singhania Instagram grid of handloom sarees", fit: shot },
-      { src: w("sailesh-singhania", "2"), alt: "Madhuri Dixit wearing Sailesh Singhania, on Instagram", fit: shot },
-      { src: w("sailesh-singhania", "3"), alt: "Sailesh Singhania Instagram profile", fit: shot },
-    ],
-  },
-  atisuto: {
-    cover: { src: w("atisuto", "cover"), alt: "Ātisuto Instagram grid of wedding content", position: "center 30%" },
-    gallery: [{ src: w("atisuto", "1"), alt: "Ātisuto Instagram profile", fit: shot }],
-  },
-  "space-alchemist": {
-    cover: { src: w("space-alchemist", "cover"), alt: "Space Alchemist website design", fit: shot },
-    gallery: [
-      { src: w("space-alchemist", "1"), alt: "Space Alchemist logo", fit: shot },
-      { src: w("space-alchemist", "2"), alt: "Space Alchemist brand story post" },
-      { src: w("space-alchemist", "3"), alt: "Space Alchemist 'what we do' post" },
-    ],
-  },
-  "crafts-council-of-karnataka": {
-    cover: { src: w("crafts-council-of-karnataka", "cover"), alt: "Textiles and posters from Vastrabharana" },
-    gallery: [{ src: w("crafts-council-of-karnataka", "1"), alt: "Artisans holding an 'I made your clothes' sign" }],
-  },
   "sterhagen-carysil": {
     cover: { src: w("sterhagen-carysil", "cover"), alt: "Vaani Kapoor at the Carysil launch" },
     gallery: [

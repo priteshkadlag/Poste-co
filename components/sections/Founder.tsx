@@ -7,8 +7,8 @@ export function Founder() {
     <section id="founder" className="bg-cream px-gutter py-[clamp(5rem,12vw,10rem)] text-forest">
       <div className="grid grid-cols-12 items-center gap-y-12 md:gap-x-10">
         <div className="col-span-12 md:col-span-5">
-          <div className="stamp mx-auto aspect-[4/5] w-[85%] -rotate-2 bg-sand md:w-full">
-            <Placeholder tone="sage" label="Portrait of Riddhika Shah" src="/images/studio/riddhika-shah.webp" alt="Riddhika Shah, founder of Poste and Co" position="center 25%" sizes="(max-width: 768px) 85vw, 40vw" className="h-full w-full" />
+          <div className="stamp mx-auto aspect-[2/3] w-[80%] max-w-[28rem] -rotate-2 bg-sand md:w-full">
+            <Placeholder tone="sage" label="Portrait of Riddhika Shah" src="/images/studio/riddhika-shah.webp" alt="Riddhika Shah, founder of Poste and Co" sizes="(max-width: 768px) 80vw, 448px" className="h-full w-full" />
           </div>
         </div>
         <div className="col-span-12 md:col-span-6 md:col-start-7">
