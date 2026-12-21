@@ -1,6 +1,8 @@
 export const contact = {
   phone: "+91 98337 16611",
   phoneHref: "tel:+919833716611",
+  // TODO: confirm this is the studio's WhatsApp number
+  whatsappHref: "https://wa.me/919833716611?text=" + encodeURIComponent("Hello Poste and Co, I would like to talk about a project."),
   email: "riddhika@posteandco.com",
   address: ["267, Pushpanjali,", "Khar (W), Mumbai, India"],
   // TODO: confirm the studio's real social handles (the deck's Socials page links to a different account)
@@ -35,6 +37,7 @@ export const services = [
     title: "Websites",
     image: "/images/services/websites.webp",
     line: "Brand-led websites that are clear, fast and simple for the client to run.",
+    more: { text: "Brand led websites, built in about a month once your content is ready.", href: "/work/jsf-industries" },
   },
   {
     title: "Experiences",

@@ -8,6 +8,10 @@ import { Handwriting } from "@/components/motion/Handwriting";
 import { Postmark } from "@/components/postcard/Postmark";
 import { Contact } from "@/components/sections/Contact";
 import { Parallax } from "@/components/motion/Parallax";
+import { StoryPage } from "@/components/work/StoryPage";
+
+/** Canonical addresses stay on the launch domain, whatever host serves the mock. */
+const CANONICAL = "https://posteandco.com";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -15,7 +19,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProject((await params).slug);
-  return p ? { title: p.client, description: p.summary } : {};
+  if (!p) return {};
+  const canonical = `${CANONICAL}/work/${p.slug}`;
+  if (!p.story) return { title: p.client, description: p.summary, alternates: { canonical } };
+  const { title, description } = p.story.seo;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, images: p.cover ? [{ url: p.cover.src, alt: p.cover.alt }] : undefined },
+  };
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
@@ -24,6 +37,15 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   if (!p) notFound();
   const i = projects.indexOf(p);
   const next = projects[(i + 1) % projects.length];
+
+  if (p.story) {
+    return (
+      <>
+        <StoryPage p={p} s={p.story} next={next} />
+        <Contact />
+      </>
+    );
+  }
 
   return (
     <>

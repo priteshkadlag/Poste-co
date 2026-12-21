@@ -10,10 +10,10 @@ import { playPaper } from "@/lib/sound";
 
 /** Where each loose postcard lands on the hero "desk" (desktop only). */
 const SPOTS = [
-  { slug: "imc-ladies-wing", pos: "left-[41%] top-[11%]", w: "w-[9.5vw] max-w-40", rotate: -9 },
-  { slug: "sokka-design-studio", pos: "right-[3%] top-[13%]", w: "w-[10vw] max-w-44", rotate: 8 },
-  { slug: "sharrp-summit", pos: "left-[30%] bottom-[2%]", w: "w-[9vw] max-w-36", rotate: 6 },
-  { slug: "sterhagen-carysil", pos: "left-[43%] bottom-[4%]", w: "w-[10vw] max-w-44", rotate: -5 },
+  { slug: "jsf-industries", pos: "left-[41%] top-[11%]", w: "w-[9.5vw] max-w-40", rotate: -9 },
+  { slug: "pegara", pos: "right-[3%] top-[13%]", w: "w-[10vw] max-w-44", rotate: 8 },
+  { slug: "rudra-spiritual-pursuits", pos: "left-[30%] bottom-[2%]", w: "w-[9vw] max-w-36", rotate: 6 },
+  { slug: "imc-ladies-wing", pos: "left-[43%] bottom-[4%]", w: "w-[10vw] max-w-44", rotate: -5 },
 ];
 
 /**

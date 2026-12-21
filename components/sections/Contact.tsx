@@ -10,7 +10,6 @@ import { Postmark } from "@/components/postcard/Postmark";
 import { playStamp } from "@/lib/sound";
 
 const NEEDS = ["Brand strategy", "Identity", "Social media", "Content & film", "Website", "Event coverage", "Something else"];
-const BUDGETS = ["Under ₹2L", "₹2–5L", "₹5–10L", "₹10L+", "Not sure yet"];
 
 const field =
   "w-full border-b border-forest/25 bg-transparent py-3 font-display text-2xl placeholder:text-forest/35 focus:border-forest focus:outline-none";
@@ -35,6 +34,18 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
             Write <em className="text-blush">to us.</em>
           </h2>
           <p className="mt-8 max-w-sm text-cream/70">Tell us about your brand and what you need.</p>
+          <a
+            href={contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="Chat"
+            className="mt-8 inline-flex items-center gap-3 rounded-full border border-cream/30 px-6 py-3 text-sm font-medium tracking-wide transition-colors hover:border-blush hover:bg-blush hover:text-forest"
+          >
+            <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
+            </svg>
+            WhatsApp us
+          </a>
           <dl className="mt-12 space-y-6 text-sm">
             <div>
               <dt className="label mb-1 text-sage">Call</dt>
@@ -81,14 +92,15 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
                       {state.errors?.name && <span className="mt-1 block text-sm text-[#a4442a]">{state.errors.name}</span>}
                     </label>
                     <label className="block">
-                      <span className="label text-forest/60">Reply to</span>
-                      <input name="email" type="email" required autoComplete="email" className={field} placeholder="you@brand.com" aria-invalid={!!state.errors?.email} />
-                      {state.errors?.email && <span className="mt-1 block text-sm text-[#a4442a]">{state.errors.email}</span>}
+                      <span className="label text-forest/60">Call me on</span>
+                      <input name="phone" type="tel" required autoComplete="tel" className={field} placeholder="+91 98765 43210" aria-invalid={!!state.errors?.phone} />
+                      {state.errors?.phone && <span className="mt-1 block text-sm text-[#a4442a]">{state.errors.phone}</span>}
                     </label>
                   </div>
                   <label className="block">
-                    <span className="label text-forest/60">I&apos;m writing on behalf of</span>
-                    <input name="brand" className={field} placeholder="Brand or company (optional)" />
+                    <span className="label text-forest/60">Reply to</span>
+                    <input name="email" type="email" required autoComplete="email" className={field} placeholder="you@brand.com" aria-invalid={!!state.errors?.email} />
+                    {state.errors?.email && <span className="mt-1 block text-sm text-[#a4442a]">{state.errors.email}</span>}
                   </label>
 
                   <fieldset>
@@ -114,21 +126,9 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
                     {state.errors?.needs && <span className="mt-2 block text-sm text-[#a4442a]">{state.errors.needs}</span>}
                   </fieldset>
 
-                  <fieldset>
-                    <legend className="label mb-3 text-forest/60">Budget, roughly</legend>
-                    <div className="flex flex-wrap gap-2">
-                      {BUDGETS.map((b) => (
-                        <label key={b} className="cursor-pointer rounded-full border border-forest/25 px-4 py-2 text-sm transition-colors has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-cream has-[:focus-visible]:outline has-[:focus-visible]:outline-blush">
-                          <input type="radio" name="budget" value={b} className="sr-only" />
-                          {b}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-
                   <label className="block">
-                    <span className="label text-forest/60">The story so far</span>
-                    <textarea name="message" required rows={4} className={`${field} lined resize-none text-xl leading-[2.1rem]`} placeholder="Tell us about your brand…" aria-invalid={!!state.errors?.message} />
+                    <span className="label text-forest/60">Anything else (optional)</span>
+                    <textarea name="message" rows={3} className={`${field} lined resize-none text-xl leading-[2.1rem]`} placeholder="Tell us about your brand…" aria-invalid={!!state.errors?.message} />
                     {state.errors?.message && <span className="mt-1 block text-sm text-[#a4442a]">{state.errors.message}</span>}
                   </label>
 

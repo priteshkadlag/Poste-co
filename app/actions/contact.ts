@@ -4,11 +4,13 @@ import { z } from "zod";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please tell us your name."),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\+?[\d\s()-]{7,20}$/, "Please add a phone number we can call or WhatsApp."),
   email: z.email("That email doesn't look right."),
-  brand: z.string().trim().max(120).optional(),
   needs: z.array(z.string()).min(1, "Pick at least one thing you need."),
-  budget: z.string().optional(),
-  message: z.string().trim().min(10, "A few more words, please (10 characters or more)."),
+  message: z.string().trim().max(2000).optional(),
 });
 
 export type ContactState = {
@@ -19,11 +21,10 @@ export type ContactState = {
 export async function sendContact(_: ContactState, formData: FormData): Promise<ContactState> {
   const parsed = schema.safeParse({
     name: formData.get("name"),
+    phone: formData.get("phone"),
     email: formData.get("email"),
-    brand: formData.get("brand") || undefined,
     needs: formData.getAll("needs"),
-    budget: formData.get("budget") || undefined,
-    message: formData.get("message"),
+    message: formData.get("message") || undefined,
   });
 
   if (!parsed.success) {

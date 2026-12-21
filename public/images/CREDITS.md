@@ -5,6 +5,11 @@ Everything in `work/`, `more/`, `studio/` and `services/` (except `services/bran
 was extracted from *Poste and Co Master Deck.pdf*. Many are phone screenshots of client Instagram
 pages. Replace them with the original high-resolution files from the studio or the clients.
 
+## From the Poste and Co Website Designer Pack (December 2026)
+`work/jsf-industries/`, `work/rudra-spiritual-pursuits/`, `work/pegara/`, the new files in
+`work/imc-ladies-wing/`, `clients/` and everything in `/videos/`. The JSF website screenshots were taken
+from jsfgroup.co.in on 21 December 2026.
+
 ## Free photos (Unsplash License: free to use, attribution not required)
 | File | Source |
 |---|---|

@@ -1,12 +1,24 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValue, useSpring, useVelocity, useTransform } from "motion/react";
+import Link from "next/link";
 import { useState } from "react";
 import { services } from "@/content/site";
 import { Placeholder, type Tone } from "@/components/motion/Placeholder";
 import { RevealText } from "@/components/motion/RevealText";
 
 const tones: Tone[] = ["forest", "blush", "sage", "forest", "blush", "sage"];
+
+/** Optional second line under a service, linking to a case study. */
+function More({ s }: { s: (typeof services)[number] }) {
+  const more = "more" in s ? s.more : undefined;
+  if (!more) return null;
+  return (
+    <Link href={more.href} className="mt-3 block w-fit border-b border-forest/30 pb-0.5 text-sm text-forest hover:border-forest" data-cursor="View">
+      {more.text} →
+    </Link>
+  );
+}
 
 export function Services() {
   const [active, setActive] = useState<number | null>(null);
@@ -57,6 +69,7 @@ export function Services() {
               }`}
             >
               {s.line}
+              <More s={s} />
             </p>
           </li>
         ))}
@@ -119,7 +132,10 @@ export function Services() {
                   transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-6 text-ink/75">{s.line}</p>
+                  <div className="pb-6 text-ink/75">
+                    <p>{s.line}</p>
+                    <More s={s} />
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>

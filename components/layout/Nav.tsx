@@ -12,7 +12,7 @@ import { playPaper, setSound, useSound } from "@/lib/sound";
 
 const links: { href: string; label: string; tone: Tone; image: string }[] = [
   { href: "/", label: "Home", tone: "forest", image: "/images/free/fort-mumbai.webp" },
-  { href: "/work", label: "Work", tone: "blush", image: "/images/work/sokka-design-studio/cover.webp" },
+  { href: "/work", label: "Work", tone: "blush", image: "/images/work/pegara/pegara-gara-saree-313.webp" },
   { href: "/studio", label: "Studio", tone: "sage", image: "/images/studio/riddhika-shah.webp" },
   { href: "/contact", label: "Write to us", tone: "sand", image: "/images/free/wax-seal-envelopes.webp" },
 ];
