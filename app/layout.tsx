@@ -30,7 +30,8 @@ const jsonLd = {
   name: "Poste and Co",
   url: SITE_URL,
   foundingDate: "2018",
-  founder: { "@type": "Person", name: "Riddhika Shah" },
+  founder: { "@type": "Person", name: "Riddhika Shah", sameAs: ["https://in.linkedin.com/in/riddhikashah"] },
+  sameAs: ["https://www.instagram.com/posteandco_/", "https://www.facebook.com/PosteandCo.India/"],
   email: contact.email,
   telephone: contact.phone,
   address: {

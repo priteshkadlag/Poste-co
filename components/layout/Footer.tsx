@@ -55,7 +55,7 @@ export function Footer() {
           <div className="col-span-6 md:col-span-2">
             <p className="label text-sage mb-4">Follow</p>
             {contact.socials.map((s) => (
-              <a key={s.label} className="block py-1.5 hover:text-blush" href={s.href}>{s.label}</a>
+              <a key={s.label} className="block py-1.5 hover:text-blush" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
             ))}
           </div>
           <div className="col-span-12 md:col-span-3 flex md:justify-end items-start gap-6">

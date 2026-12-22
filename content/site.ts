@@ -7,8 +7,9 @@ export const contact = {
   address: ["267, Pushpanjali,", "Khar (W), Mumbai, India"],
   // TODO: confirm the studio's real social handles (the deck's Socials page links to a different account)
   socials: [
-    { label: "Instagram", href: "#" },
-    { label: "LinkedIn", href: "#" },
+    { label: "Instagram", href: "https://www.instagram.com/posteandco_/" },
+    { label: "LinkedIn", href: "https://in.linkedin.com/in/riddhikashah" },
+    { label: "Facebook", href: "https://www.facebook.com/PosteandCo.India/" },
   ],
 };
 
