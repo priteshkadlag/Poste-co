@@ -6,7 +6,6 @@ import { motion } from "motion/react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { projects } from "@/content/work";
 import { onSiteLoaded } from "@/components/layout/Preloader";
-import { playPaper } from "@/lib/sound";
 
 /** Where each loose postcard lands on the hero "desk" (desktop only). */
 const SPOTS = [
@@ -46,7 +45,6 @@ export function Desk({ bounds }: { bounds: RefObject<HTMLElement | null> }) {
               initial={{ y: "-120vh", rotate: s.rotate * 4, opacity: 0 }}
               animate={dealt ? { y: 0, rotate: s.rotate, opacity: 1 } : undefined}
               transition={{ type: "spring", stiffness: 70, damping: 14, mass: 1, delay: i * 0.12 }}
-              onAnimationComplete={() => dealt && playPaper(0.12)}
             >
               <motion.div
                 drag
@@ -58,12 +56,10 @@ export function Desk({ bounds }: { bounds: RefObject<HTMLElement | null> }) {
                 onDragStart={() => {
                   dragging.current = true;
                   setTop(s.slug);
-                  playPaper(0.22);
                 }}
                 onDragEnd={() => {
                   lastDragEnd.current = Date.now();
                   setTimeout(() => (dragging.current = false), 0);
-                  playPaper(0.1);
                 }}
                 onTap={open}
                 onKeyDown={(e) => e.key === "Enter" && open()}

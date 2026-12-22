@@ -4,7 +4,6 @@ import { baskerville } from "@/app/fonts";
 import { sizeOf, type GalleryGroup, type Media, type Paragraph, type Project, type Story } from "@/content/work";
 import { RevealText } from "@/components/motion/RevealText";
 import { Handwriting } from "@/components/motion/Handwriting";
-import { Postmark } from "@/components/postcard/Postmark";
 import { MediaFrame } from "./MediaFrame";
 
 const THEMES: Record<"default" | "rudra", CSSProperties> = {
@@ -163,8 +162,7 @@ export function StoryPage({ p, s, next }: { p: Project; s: Story; next: Project 
 
       {/* 8. P.S., the back of the postcard */}
       <section aria-label="Postscript" className="px-gutter pb-[clamp(5rem,10vw,9rem)]">
-        <div className="lined relative mx-auto max-w-5xl bg-[var(--cs-panel)]/40 px-[clamp(1.5rem,6vw,5rem)] py-[clamp(3rem,7vw,6rem)]">
-          <Postmark className="absolute right-[6%] top-[10%] hidden w-36 opacity-40 md:block" draw={false} top={p.location} bottom={p.year ?? "Poste & Co"} />
+        <div className="relative mx-auto rounded-3xl max-w-5xl bg-[var(--cs-panel)]/40 px-[clamp(1.5rem,6vw,5rem)] py-[clamp(3rem,7vw,6rem)]">
           <Handwriting text="P.S." className="text-[clamp(3.5rem,7vw,6rem)] leading-none text-[var(--cs-accent)]" />
           <p className={`display mt-6 max-w-[22ch] text-[clamp(2.2rem,4.6vw,4.4rem)] italic leading-[1.05] ${serif}`}>{s.ps}</p>
         </div>

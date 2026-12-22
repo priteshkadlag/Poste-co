@@ -8,7 +8,6 @@ import { Logo } from "@/components/brand/Logo";
 import { Placeholder, type Tone } from "@/components/motion/Placeholder";
 import { contact } from "@/content/site";
 import { useLenis } from "@/lib/lenis";
-import { playPaper, setSound, useSound } from "@/lib/sound";
 
 /** `aspect` is the image's width / height, so the menu preview shows it whole. */
 const links: { href: string; label: string; tone: Tone; image: string; aspect: number }[] = [
@@ -25,7 +24,6 @@ export function Nav() {
   const { scrollY } = useScroll();
   const pathname = usePathname();
   const lenis = useLenis();
-  const soundOn = useSound();
 
   useMotionValueEvent(scrollY, "change", (v) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -55,29 +53,7 @@ export function Nav() {
           </Link>
           <div className="flex items-center gap-8">
           <button
-            onClick={() => setSound(!soundOn)}
-            aria-pressed={soundOn}
-            aria-label={soundOn ? "Turn sound off" : "Turn sound on"}
-            className="label hidden items-center gap-2 py-2 md:flex"
-            data-cursor=""
-          >
-            <span className="flex h-3 items-end gap-[2px]" aria-hidden>
-              {[0, 1, 2, 3].map((b) => (
-                <motion.span
-                  key={b}
-                  className="block w-px bg-current"
-                  animate={soundOn ? { height: ["30%", "100%", "45%", "80%", "30%"] } : { height: "30%" }}
-                  transition={soundOn ? { duration: 0.9 + b * 0.15, repeat: Infinity, ease: "easeInOut" } : { duration: 0.3 }}
-                />
-              ))}
-            </span>
-            Sound {soundOn ? "on" : "off"}
-          </button>
-          <button
-            onClick={() => {
-              playPaper(0.2);
-              setOpen((o) => !o);
-            }}
+            onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="site-menu"
             className="group relative label -my-1 flex items-center gap-3 py-3"

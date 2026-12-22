@@ -67,16 +67,6 @@ export const edge = [
   { title: "Marketing plus social, tied to sales", n: "IV" },
 ];
 
-export const designThinking = [
-  { step: "Observe", line: "Watch how customers behave." },
-  { step: "Listen", line: "Hear what customers say they need." },
-  { step: "Map", line: "Map each point where customers meet the brand." },
-  { step: "Define", line: "Agree on the problem to solve." },
-  { step: "Imagine", line: "Sketch out possible answers." },
-  { step: "Test", line: "Try the strongest ideas with real customers." },
-  { step: "Roadmap", line: "Turn what works into a marketing plan." },
-];
-
 /** Step names are from the deck; the one-line descriptions were written for the site (review before launch). */
 export const process = [
   { n: "01", step: "Listen", line: "We start with conversations: you, your team and your customers." },

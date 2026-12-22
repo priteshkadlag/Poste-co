@@ -3,7 +3,6 @@ import { Intro } from "@/components/sections/Intro";
 import { Approach } from "@/components/sections/Approach";
 import { Founder } from "@/components/sections/Founder";
 import { Edge } from "@/components/sections/Edge";
-import { DesignThinking } from "@/components/sections/DesignThinking";
 import { AIHuman } from "@/components/sections/AIHuman";
 import { Process } from "@/components/sections/Process";
 import { Contact } from "@/components/sections/Contact";
@@ -27,7 +26,6 @@ export default function StudioPage() {
       <Founder />
       <Approach />
       <Edge />
-      <DesignThinking />
       <AIHuman />
       <Process />
       <Contact />

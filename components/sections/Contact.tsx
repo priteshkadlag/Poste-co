@@ -1,13 +1,10 @@
 "use client";
 
-import { Logo } from "@/components/brand/Logo";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { sendContact, type ContactState } from "@/app/actions/contact";
 import { contact } from "@/content/site";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { Postmark } from "@/components/postcard/Postmark";
-import { playStamp } from "@/lib/sound";
 
 const NEEDS = ["Brand strategy", "Identity", "Social media", "Content & film", "Website", "Event coverage", "Something else"];
 
@@ -20,9 +17,6 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, { ok: false });
   const [needs, setNeeds] = useState<string[]>([]);
   const sent = state.ok;
-  useEffect(() => {
-    if (sent) playStamp(0.9);
-  }, [sent]);
   const opened = inView || standalone;
 
   return (
@@ -80,10 +74,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
                 transition={{ duration: 1.2, delay: opened && !sent ? 0.6 : 0.2, ease: [0.16, 1, 0.3, 1] }}
               >
                 <form action={action} noValidate className="relative space-y-7" aria-describedby="form-status">
-                  <div className="flex items-start justify-between">
-                    <p className="font-script text-4xl">Dear Poste &amp; Co,</p>
-                    <Logo variant="stamp" decorative className="h-20 rotate-3 text-[#b5543a]" />
-                  </div>
+                  <p className="font-script text-4xl">Dear Poste &amp; Co,</p>
 
                   <div className="grid gap-7 md:grid-cols-2">
                     <label className="block">
@@ -128,7 +119,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
 
                   <label className="block">
                     <span className="label text-forest/60">Anything else (optional)</span>
-                    <textarea name="message" rows={3} className={`${field} lined resize-none text-xl leading-[2.1rem]`} placeholder="Tell us about your brand…" aria-invalid={!!state.errors?.message} />
+                    <textarea name="message" rows={3} className={`${field} resize-none text-xl leading-[2.1rem]`} placeholder="Tell us about your brand…" aria-invalid={!!state.errors?.message} />
                     {state.errors?.message && <span className="mt-1 block text-sm text-[#a4442a]">{state.errors.message}</span>}
                   </label>
 
@@ -152,12 +143,12 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
                   <AnimatePresence>
                     {sent && (
                       <motion.div
-                        className="pointer-events-none absolute right-[8%] top-[30%] text-[#b5543a]"
-                        initial={{ scale: 2.2, rotate: -25, opacity: 0 }}
-                        animate={{ scale: 1, rotate: -12, opacity: 0.85 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 14 }}
+                        className="pointer-events-none absolute right-[8%] top-[30%] rounded-full bg-forest px-6 py-3 text-cream"
+                        initial={{ scale: 0.6, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 18 }}
                       >
-                        <Postmark className="w-64" draw={false} top="Received" bottom="Mumbai" center="✓" />
+                        <span className="label">Received ✓</span>
                       </motion.div>
                     )}
                   </AnimatePresence>

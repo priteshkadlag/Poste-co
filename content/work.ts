@@ -711,13 +711,4 @@ const media: Record<string, { cover: Media; gallery: Media[] }> = {
 /** Order on the home page and in /work. */
 export const projects: Project[] = [jsf, rudra, pegara, imc, ...legacy.map((p) => ({ ...p, ...media[p.slug] }))];
 
-export const moreWork: { client: string; work: string; image?: string }[] = [
-  { client: "Formscape Global", work: "Logo and website" },
-  { client: "KIAP", work: "Brand video" },
-  { client: "Vartika Sethi", work: "Personal brand" },
-  { client: "Aura", work: "Concept, branding, packaging", image: "/images/more/aura.webp" },
-  { client: "Honar Group & The Johri", work: "Social media" },
-  { client: "Childreach", work: "Catalogue design, pro bono" },
-];
-
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

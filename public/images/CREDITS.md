@@ -13,7 +13,7 @@ from jsfgroup.co.in on 21 December 2026.
 ## Free photos (Unsplash License: free to use, attribution not required)
 | File | Source |
 |---|---|
-| free/gateway-of-india.webp | https://unsplash.com/photos/Ub8Z0UsaWIw |
+| free/santorini-greece.webp | https://commons.wikimedia.org/wiki/File:The_island_of_Santorini,_Greece.jpg (Mustang Joe, CC0 via Wikimedia Commons) |
 | free/fort-mumbai.webp | https://unsplash.com/photos/oPfbjxOqT2I (Zoshua Colah) |
 | free/wax-seal-envelopes.webp | https://unsplash.com/photos/Fcd6LJ4HDNk (Diana Light) |
 | free/sealed-letter.webp | https://unsplash.com/photos/n6OJ0y4pNDg (Raymond Petrik), not used yet |

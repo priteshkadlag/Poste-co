@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { Handwriting } from "@/components/motion/Handwriting";
-import { Postmark } from "@/components/postcard/Postmark";
 
 export function Intro() {
   const ref = useRef<HTMLElement>(null);
@@ -35,7 +34,6 @@ export function Intro() {
       <div className="grid grid-cols-12 gap-x-6 gap-y-12">
         <div className="col-span-12 md:col-span-3">
           <p className="label text-forest/60">(About)</p>
-          <Postmark className="mt-8 hidden w-44 text-forest/40 md:block" top="Poste" bottom="Since 2018" />
         </div>
         <div className="col-span-12 md:col-span-9">
           <p data-ink className="display h-lg leading-[1.05]">

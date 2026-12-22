@@ -1,11 +1,9 @@
 "use client";
 
-import { Logo } from "@/components/brand/Logo";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { edge } from "@/content/site";
 import { RevealText } from "@/components/motion/RevealText";
-import { playPaper } from "@/lib/sound";
 
 const tilt = [-3, 2, 2.5, -2];
 const bgs = ["bg-cream", "bg-blush", "bg-sand", "bg-cream"];
@@ -23,7 +21,7 @@ export function Edge() {
         opacity: 0,
         duration: 1.1,
         ease: "back.out(1.4)",
-        stagger: { each: 0.14, onStart: () => playPaper(0.15) },
+        stagger: 0.14,
         scrollTrigger: { trigger: "[data-deck]", start: "top 75%", toggleActions: "play none none none" },
       });
     },
@@ -42,10 +40,7 @@ export function Edge() {
         {edge.map((e, i) => (
           <div key={e.title} data-deal style={{ rotate: `${tilt[i]}deg` }} className="transition-transform duration-700 ease-[var(--ease-expo)] hover:!rotate-0 hover:-translate-y-2">
             <article className={`${bgs[i]} flex aspect-[3/2] flex-col justify-between p-6 text-forest shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)] md:p-8`}>
-              <div className="flex items-start justify-between">
-                <span className="display text-3xl italic">{e.n}</span>
-                <Logo variant="stamp" decorative className="h-14 opacity-80" />
-              </div>
+              <span className="display text-3xl italic">{e.n}</span>
               <h3 className="display text-[clamp(1.6rem,2.8vw,2.6rem)] leading-[1.05]">{e.title}</h3>
             </article>
           </div>

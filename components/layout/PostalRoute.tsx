@@ -2,7 +2,6 @@
 
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useState } from "react";
-import { Logo } from "@/components/brand/Logo";
 import { useLenis } from "@/lib/lenis";
 
 export type Stop = { id: string; label: string };
@@ -78,7 +77,7 @@ export function PostalRoute({ stops }: { stops: Stop[] }) {
           ))}
         </ol>
         <motion.span aria-hidden className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ top }}>
-          <Logo variant="stamp" decorative className="h-7 -rotate-6" />
+          <span className="block h-3 w-3 rounded-full bg-blush ring-4 ring-blush/25" />
         </motion.span>
       </div>
     </motion.nav>

@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { contact } from "@/content/site";
 import { useLenis } from "@/lib/lenis";
-import { Postmark } from "@/components/postcard/Postmark";
 
 function MumbaiClock() {
   const [t, setT] = useState("");
@@ -66,7 +65,7 @@ export function Footer() {
             </div>
             <button
               onClick={() => (lenis ? lenis.scrollTo(0, { duration: 2 }) : window.scrollTo({ top: 0, behavior: "smooth" }))}
-              className="group relative -mt-2 flex h-24 w-20 shrink-0 flex-col items-center justify-center bg-cream text-forest stamp transition-transform duration-500 hover:-rotate-6"
+              className="group relative -mt-2 flex h-24 w-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-cream text-forest transition-transform duration-500 hover:-translate-y-1"
               data-cursor="Top"
             >
               <span className="label text-[0.625rem]">Back</span>
@@ -83,7 +82,6 @@ export function Footer() {
           </span>
         </div>
       </div>
-      <Postmark className="pointer-events-none absolute right-[6%] top-10 hidden w-56 text-cream/15 md:block" top="Poste" bottom="Mumbai" />
       <div data-wordmark className="overflow-hidden px-gutter pb-10 pt-2 text-cream">
         <div data-wordmark-logo>
           <Logo className="block w-[min(22rem,60vw)]" />

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { Logo } from "@/components/brand/Logo";
-import { playPaper, playStamp } from "@/lib/sound";
 
 /**
  * "A letter arrives": a sealed envelope lands, is franked (the counter is the franking meter),
@@ -62,11 +61,9 @@ export function Preloader() {
 
     // 1. the envelope lands
     tl.fromTo(envelope, { y: -70, rotate: -9, opacity: 0, scale: 0.92 }, { y: 0, rotate: -2, opacity: 1, scale: 1, duration: 1, ease: "power3.out" })
-      .call(() => !skipped.current && playPaper(0.15), [], 0.55)
       // 2. franked: meter ticks to 90 while waiting, stamp thuds, cancellation lines draw
       .to(meter, { v: 90, duration: 1.6, ease: "power1.inOut", onUpdate: setMeter }, 0.35)
       .fromTo("[data-pre-stamp]", { scale: 1.9, rotate: -24, opacity: 0 }, { scale: 1, rotate: 6, opacity: 1, duration: 0.42, ease: "back.out(2.4)" }, 0.75)
-      .call(() => !skipped.current && playStamp(0.6), [], 0.95)
       .from("[data-wave]", { drawSVG: 0, duration: 0.7, stagger: 0.08, ease: "power2.inOut" }, 1.05)
       .addLabel("ready", 1.9)
       // pause here until the page is genuinely ready
@@ -78,13 +75,11 @@ export function Preloader() {
       .to(meter, { v: 100, duration: 0.35, ease: "power2.out", onUpdate: setMeter }, "ready")
       // 3. the seal breaks, the flap opens
       .to(seal, { scale: 1.18, duration: 0.14, ease: "power2.out" }, "ready+=0.3")
-      .call(() => !skipped.current && playStamp(0.35), [], "ready+=0.42")
       .to(seal, { scale: 0.6, rotate: 35, y: 30, opacity: 0, duration: 0.45, ease: "power2.in" }, "ready+=0.44")
       .to(flap, { rotateX: 180, duration: 0.7, ease: "power2.inOut" }, "ready+=0.45")
       .set(flap, { zIndex: 1 }, "ready+=0.8")
       // 4. the postcard slides out
       .to(card, { yPercent: -62, rotate: -3, duration: 0.8, ease: "power3.out" }, "ready+=0.95")
-      .call(() => !skipped.current && playPaper(0.25), [], "ready+=0.95")
       .set(card, { zIndex: 40 }, "ready+=1.6")
       // 5. the envelope falls away, the card grows to fill the screen and becomes the hero
       .to(envelope.querySelectorAll("[data-env-part]"), { y: "120vh", rotate: 8, duration: 0.8, ease: "power3.in" }, "ready+=1.6")
@@ -139,11 +134,11 @@ export function Preloader() {
           <div data-card className="absolute inset-x-[5%] top-[7%] z-[2] aspect-[3/2] overflow-hidden bg-cream p-[2.5%] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)]">
             <div className="relative h-full w-full overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/free/gateway-of-india.webp" alt="" className="h-full w-full object-cover" style={{ objectPosition: "center 40%" }} fetchPriority="high" />
+              <img src="/images/free/santorini-greece.webp" alt="" className="h-full w-full object-cover" style={{ objectPosition: "center 45%" }} fetchPriority="high" />
               <div className="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-forest/30" />
               <div data-card-text className="absolute inset-0 flex flex-col justify-between p-[5%] text-cream">
                 <span className="label text-[0.55rem]">Greetings from</span>
-                <span className="display text-[clamp(1.8rem,6vw,3rem)] italic leading-none">Mumbai</span>
+                <span className="display text-[clamp(1.8rem,6vw,3rem)] italic leading-none">everywhere</span>
               </div>
             </div>
           </div>

@@ -6,7 +6,6 @@ import { useState } from "react";
 import type { Project } from "@/content/work";
 import { Placeholder } from "@/components/motion/Placeholder";
 import { Postmark } from "./Postmark";
-import { playPaper } from "@/lib/sound";
 
 /** Project postcard. Hover or focus flips it to show the handwritten back. */
 export function FlipCard({ p, index, className = "" }: { p: Project; index: number; className?: string }) {
@@ -16,10 +15,7 @@ export function FlipCard({ p, index, className = "" }: { p: Project; index: numb
     <Link
       href={`/work/${p.slug}`}
       className={`group block [perspective:1400px] ${className}`}
-      onMouseEnter={() => {
-        setFlipped(true);
-        playPaper(0.12);
-      }}
+      onMouseEnter={() => setFlipped(true)}
       onMouseLeave={() => setFlipped(false)}
       onFocus={() => setFlipped(true)}
       onBlur={() => setFlipped(false)}
@@ -35,10 +31,9 @@ export function FlipCard({ p, index, className = "" }: { p: Project; index: numb
         <div className="absolute inset-0 flex flex-col bg-cream p-3 text-forest shadow-[0_30px_60px_-30px_rgba(23,63,55,0.45)] [backface-visibility:hidden]">
           <div className="relative flex-1 overflow-hidden">
             <Placeholder tone={p.tone} label={p.client} src={p.cover?.src} alt={p.cover?.alt} fit={p.cover?.fit} position={p.cover?.position} sizes="(max-width: 768px) 100vw, 46vw" className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-expo)] group-hover:scale-105" />
-            <div className="stamp absolute right-3 top-3 flex h-[4.5rem] w-16 flex-col items-center justify-center bg-cream text-forest">
-              <span className="label text-[0.625rem] tracking-[0.15em]">{p.location === "Dubai & India" ? "UAE·IN" : p.location === "Dubai" ? "UAE" : "India"}</span>
-              <span className="display text-xl italic">{String(index + 1).padStart(2, "0")}</span>
-            </div>
+            <span className="label absolute right-3 top-3 rounded-full bg-cream/90 px-3 py-1.5 text-[0.625rem] text-forest">
+              {p.location === "Dubai & India" ? "UAE · India" : p.location === "Dubai" ? "UAE" : "India"}
+            </span>
           </div>
           <div className="flex items-end justify-between gap-4 px-1 pt-4">
             <div>
@@ -52,10 +47,10 @@ export function FlipCard({ p, index, className = "" }: { p: Project; index: numb
           </div>
         </div>
         {/* back */}
-        <div className="lined absolute inset-0 flex flex-col justify-between bg-cream p-6 text-forest shadow-[0_30px_60px_-30px_rgba(23,63,55,0.45)] [backface-visibility:hidden] [transform:rotateY(180deg)] md:p-8">
+        <div className="absolute inset-0 flex flex-col justify-between bg-cream p-6 text-forest shadow-[0_30px_60px_-30px_rgba(23,63,55,0.45)] [backface-visibility:hidden] [transform:rotateY(180deg)] md:p-8">
           <div className="flex items-start justify-between">
-            <Postmark className="w-36 text-forest/45" draw={false} top={p.location} bottom={p.year ?? "Poste & Co"} />
-            <span className="label text-forest/50">No. {String(index + 1).padStart(2, "0")}</span>
+            <span className="label text-forest/50">{p.location}{p.year ? ` · ${p.year}` : ""}</span>
+            <span className="label text-forest/50">{String(index + 1).padStart(2, "0")}</span>
           </div>
           <p className="font-script text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[1.05]">
             {p.note[0]}

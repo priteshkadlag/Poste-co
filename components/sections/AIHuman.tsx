@@ -1,8 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useMotionValue, useTransform, animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "motion/react";
+
+/** Backdrops: JSF villa doors for AI, hand drawn brand motifs for people. Both are our own work. */
+const AI_IMG = "/images/work/jsf-industries/jsf-industries-villa-doors.webp";
+const PEOPLE_IMG = "/images/work/pegara/pegara-brand-book-3.webp";
 
 const AI_TEXT = "Research, brand personas and faster edits.";
 
@@ -64,16 +69,18 @@ export function AIHuman() {
       </div>
       {/* phones: the two sides stacked */}
       <div ref={stack} className="space-y-3 md:hidden">
-        <div data-theme="dark" className="bg-forest p-7 text-cream">
-          <span className="label text-sage">AI</span>
-          <p className="mt-6 min-h-[4.5rem] font-mono text-base leading-relaxed text-cream/90">
+        <div data-theme="dark" className="relative overflow-hidden bg-forest p-7 text-cream">
+          <Image src={AI_IMG} alt="" fill sizes="100vw" className="object-cover opacity-15 grayscale" />
+          <span className="label relative text-sage">AI</span>
+          <p className="relative mt-6 min-h-[4.5rem] font-mono text-base leading-relaxed text-cream/90">
             <span className="text-blush">&gt; </span>
             {inViewStack && <Typer start />}
           </p>
         </div>
-        <div className="bg-sand p-7">
-          <span className="label text-forest/60">People</span>
-          <p className={`mt-6 font-script text-[2.1rem] leading-[1.1] transition-[clip-path] duration-[2.5s] ease-in-out ${inViewStack ? "[clip-path:inset(-20%_-5%_-20%_-5%)]" : "[clip-path:inset(-20%_100%_-20%_-5%)]"}`}>
+        <div className="relative overflow-hidden bg-sand p-7">
+          <Image src={PEOPLE_IMG} alt="" fill sizes="100vw" className="object-cover opacity-30 mix-blend-multiply" />
+          <span className="label relative text-forest/60">People</span>
+          <p className={`relative mt-6 font-script text-[2.1rem] leading-[1.1] transition-[clip-path] duration-[2.5s] ease-in-out ${inViewStack ? "[clip-path:inset(-20%_-5%_-20%_-5%)]" : "[clip-path:inset(-20%_100%_-20%_-5%)]"}`}>
             Every idea, word and design is chosen and finished by hand.
           </p>
         </div>
@@ -82,17 +89,19 @@ export function AIHuman() {
       <div ref={wrap} className="relative hidden h-[min(70vh,560px)] select-none overflow-hidden md:block">
         {/* People (base layer) */}
         <div className="absolute inset-0 flex flex-col justify-between bg-sand p-8 md:p-14">
-          <div className="flex justify-end">
+          <Image src={PEOPLE_IMG} alt="" fill sizes="100vw" className="object-cover object-center opacity-35 mix-blend-multiply" />
+          <div className="relative flex justify-end">
             <span className="label text-forest/60">People</span>
           </div>
-          <p className={`ml-auto max-w-[44%] text-right font-script text-[clamp(1.8rem,3.6vw,3.8rem)] leading-[1.1] transition-[clip-path] duration-[2.5s] ease-in-out ${inViewSplit ? "[clip-path:inset(-20%_-5%_-20%_-5%)]" : "[clip-path:inset(-20%_100%_-20%_-5%)]"}`}>
+          <p className={`relative ml-auto max-w-[44%] text-right font-script text-[clamp(1.8rem,3.6vw,3.8rem)] leading-[1.1] transition-[clip-path] duration-[2.5s] ease-in-out ${inViewSplit ? "[clip-path:inset(-20%_-5%_-20%_-5%)]" : "[clip-path:inset(-20%_100%_-20%_-5%)]"}`}>
             Every idea, word and design is chosen and finished by hand.
           </p>
         </div>
         {/* AI (clipped top layer) */}
         <motion.div data-theme="dark" className="absolute inset-0 flex flex-col justify-between bg-forest p-8 text-cream md:p-14" style={{ clipPath: clip }}>
-          <span className="label text-sage">AI</span>
-          <p className="max-w-[44%] font-mono text-[clamp(1rem,1.8vw,1.5rem)] leading-relaxed text-cream/90">
+          <Image src={AI_IMG} alt="" fill sizes="100vw" className="object-cover opacity-20 grayscale" />
+          <span className="label relative text-sage">AI</span>
+          <p className="relative max-w-[44%] font-mono text-[clamp(1rem,1.8vw,1.5rem)] leading-relaxed text-cream/90">
             <span className="text-blush">&gt; </span>
             <Typer start={inViewSplit} />
           </p>

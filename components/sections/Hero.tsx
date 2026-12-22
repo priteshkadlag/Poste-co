@@ -1,30 +1,11 @@
 "use client";
 
-import { Logo } from "@/components/brand/Logo";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { onSiteLoaded } from "@/components/layout/Preloader";
 import { Placeholder } from "@/components/motion/Placeholder";
-import { Postmark } from "@/components/postcard/Postmark";
 import { Desk } from "@/components/postcard/Desk";
-
-function RotatingBadge() {
-  const text = "POSTE · MUMBAI · 2018 · POSTE · MUMBAI · 2018 · ";
-  return (
-    <div className="relative flex h-28 w-28 items-center justify-center rounded-full bg-blush text-forest md:h-36 md:w-36">
-      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-[spin_18s_linear_infinite]" aria-hidden>
-        <defs>
-          <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
-        </defs>
-        <text className="font-sans" style={{ fontSize: 7.4, letterSpacing: "0.22em" }} fill="currentColor">
-          <textPath href="#badge-circle">{text}</textPath>
-        </text>
-      </svg>
-      <Logo variant="monogram" decorative className="h-10 md:h-14" />
-    </div>
-  );
-}
 
 /** Postcard built in CSS 3D. Outer layer tilts with the pointer (Motion), inner layer flips on scroll (GSAP). */
 function Postcard() {
@@ -54,11 +35,11 @@ function Postcard() {
         <div data-card className="relative aspect-[3/2] w-full [transform-style:preserve-3d]">
           {/* FRONT */}
           <div className="absolute inset-0 overflow-hidden rounded-[6px] bg-cream p-3 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)] [backface-visibility:hidden]">
-            <Placeholder tone="blush" label="Gateway of India" src="/images/free/gateway-of-india.webp" alt="The Gateway of India, Mumbai, against a clear blue sky" position="center 40%" sizes="(max-width: 768px) 92vw, 640px" priority className="h-full w-full rounded-[3px]" />
+            <Placeholder tone="blush" label="Santorini, Greece" src="/images/free/santorini-greece.webp" alt="Blue domed church above the sea in Oia, Santorini" position="center 45%" sizes="(max-width: 768px) 92vw, 640px" priority className="h-full w-full rounded-[3px]" />
             <div className="pointer-events-none absolute inset-3 rounded-[3px] bg-gradient-to-t from-forest/70 via-transparent to-forest/30" />
             <div className="pointer-events-none absolute inset-3 flex flex-col justify-between p-5 text-cream">
               <span className="label">Greetings from</span>
-              <span className="display text-[clamp(2.5rem,6vw,5.5rem)] italic leading-[0.85]">Mumbai</span>
+              <span className="display text-[clamp(2.5rem,6vw,5.5rem)] italic leading-[0.85]">everywhere</span>
             </div>
             <motion.div
               className="pointer-events-none absolute inset-0 opacity-50 mix-blend-soft-light"
@@ -74,11 +55,7 @@ function Postcard() {
               </p>
               <span className="font-script text-2xl text-forest/70">Poste &amp; Co</span>
             </div>
-            <div className="lined flex flex-1 flex-col gap-6 pl-5">
-              <div className="flex items-start justify-between">
-                <Postmark className="w-28 text-forest/50" draw={false} top="Mumbai" bottom="2018" />
-                <Logo variant="stamp" decorative className="h-16 -rotate-3 text-forest" />
-              </div>
+            <div className="flex flex-1 flex-col justify-end pl-5">
               <div className="label space-y-3 text-forest/70">
                 <p>Your brand</p>
                 <p>Its story</p>
@@ -166,9 +143,6 @@ export function Hero() {
         <div className="relative col-span-12 lg:col-span-6" data-hero-hidden style={{ visibility: "hidden" }}>
           <div className="mx-auto w-[92%] max-w-[560px] lg:max-w-[640px]">
             <Postcard />
-          </div>
-          <div data-hero-fade className="absolute -bottom-12 right-0 md:-bottom-14 md:-right-6">
-            <RotatingBadge />
           </div>
         </div>
       </div>

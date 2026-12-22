@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { RevealText } from "@/components/motion/RevealText";
 import { WorkIndex } from "@/components/sections/WorkIndex";
-import { MoreWork } from "@/components/sections/MoreWork";
 import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = {
@@ -19,7 +18,6 @@ export default function WorkPage() {
         </RevealText>
         <WorkIndex />
       </section>
-      <MoreWork />
       <Contact />
     </>
   );

@@ -5,7 +5,6 @@ import { getProject, projects } from "@/content/work";
 import { Placeholder } from "@/components/motion/Placeholder";
 import { RevealText } from "@/components/motion/RevealText";
 import { Handwriting } from "@/components/motion/Handwriting";
-import { Postmark } from "@/components/postcard/Postmark";
 import { Contact } from "@/components/sections/Contact";
 import { Parallax } from "@/components/motion/Parallax";
 import { StoryPage } from "@/components/work/StoryPage";
@@ -63,7 +62,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </header>
 
         <div className="px-gutter">
-          <div className="stamp bg-sand">
+          <div className="overflow-hidden rounded-2xl bg-sand">
             <Parallax>
             <Placeholder tone={p.tone} label={`${p.client}: hero image`} src={p.cover?.src} alt={p.cover?.alt} fit={p.cover?.fit} position={p.cover?.position} sizes="100vw" priority className="aspect-[16/9] w-full" />
             </Parallax>
@@ -82,7 +81,6 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 <span className="text-lg">{p.handle}</span>
               </p>
             )}
-            <Postmark className="w-48 text-forest/40" top={p.location} bottom={p.year ?? "Poste & Co"} />
           </aside>
           <div className="col-span-12 space-y-6 text-lg leading-relaxed text-ink/80 md:col-span-7 md:col-start-6">
             {p.body.map((b, k) => (
